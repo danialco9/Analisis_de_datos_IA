@@ -68,6 +68,43 @@ export const PROJECTS = [
     enlace: `${GH}/gym-tracker`,
   },
   {
+    id: 'analisis-entrenamiento',
+    destacado: true,
+    titulo: 'Mis entrenos en datos',
+    subtitulo: 'Análisis de mis datos reales de Gym Tracker',
+    categoria: 'data',
+    periodo: '2026',
+    emoji: '📊',
+    resumen:
+      'Análisis de mis propios entrenos de gimnasio, exportados de Gym Tracker. Limpio los datos con pandas, los cargo en DuckDB, respondo preguntas con SQL y lo enseño en un dashboard de Streamlit que también acepta los CSV de cualquier otro usuario de la app.',
+    descripcion: [
+      'Es la otra cara de Gym Tracker: la app sirve para apuntar los entrenos y decidir el siguiente, y este proyecto mira dos meses de datos como lo haría un analista. Son 17 entrenos y 258 series de trabajo, del 29 de septiembre al 1 de diciembre de 2026.',
+      'Los datos reales venían con fallos: sesiones sin rutina, series a 0 kg en máquinas y fondos sin carga porque se hacen con el propio cuerpo. La limpieza no borra nada sin dejar rastro: asigna la rutina comparando los ejercicios de cada sesión (índice de Jaccard), marca las series sospechosas, suma el peso corporal en los fondos y apunta cada arreglo en una tabla de incidencias que se puede ver en el dashboard.',
+      'Los cálculos están en SQL: cinco tablas con claves y restricciones, vistas con el 1RM estimado (fórmula de Epley), récords con funciones de ventana y series semanales por grupo muscular. Así salió un estancamiento real (remo en polea baja, 45 kg × 12 durante seis sesiones), que en press banca subía repeticiones pero no peso y que había dejado de apuntar el RIR a mitad de noviembre.',
+    ],
+    tecnologias: ['Python', 'pandas', 'SQL', 'DuckDB', 'Streamlit', 'Plotly', 'Matplotlib', 'pytest', 'GitHub Actions'],
+    metricas: [
+      { valor: '17', etiqueta: 'Entrenos reales analizados' },
+      { valor: '8', etiqueta: 'Consultas SQL, una por pregunta' },
+      { valor: '7', etiqueta: 'Incidencias de calidad detectadas' },
+      { valor: '27', etiqueta: 'Tests automáticos' },
+    ],
+    diagrama: [
+      { nodo: 'CSV de la app', detalle: 'Gym Tracker' },
+      { nodo: 'Limpieza', detalle: 'pandas + incidencias' },
+      { nodo: 'DuckDB', detalle: 'Tablas, vistas y SQL' },
+      { nodo: 'Dashboard', detalle: 'Streamlit + Plotly' },
+    ],
+    imagenes: [
+      { src: 'img/entrenos_progresion.png', alt: 'Dashboard: progresión del 1RM estimado de un ejercicio con su tendencia' },
+      { src: 'img/entrenos_grupos.png', alt: 'Dashboard: series semanales por grupo muscular y mapa de calor' },
+    ],
+    aprendizajes:
+      'Los datos encuentran el problema, pero no siempre la causa. El análisis marcó como mayor desequilibrio que no había pierna desde finales de octubre, y era por una lesión. Sin ese contexto, la conclusión habría sido la equivocada.',
+    demo: 'https://zgvn3rtqcusdu3ybehuuoe.streamlit.app/',
+    enlace: `${GH}/analisis-entrenamiento`,
+  },
+  {
     id: 'tfm-lesiones',
     destacado: true,
     titulo: 'Predicción de Riesgo de Lesión Deportiva',
