@@ -100,7 +100,7 @@ export const PROJECTS = [
       { src: 'img/entrenos_grupos.png', alt: 'Dashboard: series semanales por grupo muscular y mapa de calor' },
     ],
     aprendizajes:
-      'Los datos encuentran el problema, pero no siempre la causa. El análisis marcó como mayor desequilibrio que no había pierna desde finales de octubre, y era por una lesión. Sin ese contexto, la conclusión habría sido la equivocada.',
+      'Los datos encuentran el problema, pero no siempre la causa. El análisis marcó como mayor desequilibrio que no había pierna desde finales de octubre, y era por un desgarro del tendón rotuliano. Sin ese contexto, la conclusión habría sido la equivocada.',
     demo: 'https://zgvn3rtqcusdu3ybehuuoe.streamlit.app/',
     enlace: `${GH}/analisis-entrenamiento`,
   },
